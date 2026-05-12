@@ -1,73 +1,243 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" dir="ltr">
+
 <head>
+
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Conecta Uni — Universidade Conectada</title>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  />
+
+  <title>
+    Conecta Uni — Universidade Conectada
+  </title>
+
+  <meta
+    name="description"
+    content="Plataforma acadêmica acessível para oportunidades, mentoria, currículo e inclusão universitária."
+  />
+
+  <link
+    rel="preconnect"
+    href="https://fonts.googleapis.com"
+  />
+
+  <link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+  />
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
   <link rel="stylesheet" href="style.css" />
+
 </head>
+
 <body>
-  <header id="main-header">
-    <a class="brand" href="#" onclick="navigate('home')">
-      <div class="logo">UNICON</div>
-      <div>
-        <div class="title">Conecta Uni</div>
-        <div class="subtitle">Emprego, pesquisa e mentoria</div>
+
+  <a href="#app" class="skip-link">
+    Pular para o conteúdo principal
+  </a>
+
+  <header role="banner">
+
+    <a
+      href="#"
+      class="brand"
+      onclick="navigate('home')"
+      aria-label="Página inicial"
+    >
+
+      <div class="logo">
+        UNICON
       </div>
+
+      <div>
+
+        <div class="title">
+          Conecta Uni
+        </div>
+
+        <div class="subtitle">
+          Universidade Conectada
+        </div>
+
+      </div>
+
     </a>
 
-    <button id="menu-toggle" class="hamburger" aria-label="Abrir menu">☰</button>
+    <button
+      id="menu-toggle"
+      class="hamburger"
+      aria-label="Abrir menu"
+      aria-expanded="false"
+    >
+      ☰
+    </button>
 
     <nav id="menu">
-      <button class="ghost" id="nav-home" onclick="navigate('home')">Início</button>
-      <button class="ghost" id="nav-vacancies" onclick="navigate('vacancies')">Vagas</button>
-      <button class="ghost" id="nav-mentors" onclick="navigate('mentors')">Mentoria</button>
-      <button class="ghost" id="nav-resume" onclick="navigate('resume')">Currículo</button>
-      <button class="ghost" id="nav-simulator" onclick="navigate('simulator')">Simulador</button>
-      <button class="ghost" id="nav-company" onclick="navigate('company')">Área da Empresa</button>
-      <button class="ghost" id="nav-assistant" onclick="navigate('assistant')">Assistente IA 🤖</button>
 
-      <button class="primary" id="login-btn" onclick="navigate('login')">Entrar / Cadastrar</button>
-      <span id="user-info" class="hidden"></span>
-      <button class="ghost hidden" id="logout-btn" onclick="logout()">Sair</button>
+      <button
+        id="nav-home"
+        class="ghost"
+        onclick="navigate('home')"
+      >
+        Início
+      </button>
+
+      <button
+        id="nav-vacancies"
+        class="ghost"
+        onclick="navigate('vacancies')"
+      >
+        Vagas
+      </button>
+
+      <button
+        id="nav-mentors"
+        class="ghost"
+        onclick="navigate('mentors')"
+      >
+        Mentoria
+      </button>
+
+      <button
+        id="nav-resume"
+        class="ghost"
+        onclick="navigate('resume')"
+      >
+        Currículo
+      </button>
+
+      <button
+        id="nav-simulator"
+        class="ghost"
+        onclick="navigate('simulator')"
+      >
+        Simulador
+      </button>
+
+      <button
+        id="nav-company"
+        class="ghost"
+        onclick="navigate('company')"
+      >
+        Empresa
+      </button>
+
+      <button
+        id="nav-applications"
+        class="ghost"
+        onclick="navigate('applications')"
+      >
+        Candidaturas
+      </button>
+
+      <button
+        id="nav-assistant"
+        class="ghost"
+        onclick="navigate('assistant')"
+      >
+        Assistente IA
+      </button>
+
+      <button
+        id="login-btn"
+        class="primary"
+        onclick="navigate('login')"
+      >
+        Entrar
+      </button>
+
+      <span
+        id="user-info"
+        class="hidden"
+      >
+      </span>
+
+      <button
+        id="logout-btn"
+        class="ghost hidden"
+        onclick="logout()"
+      >
+        Sair
+      </button>
+
     </nav>
-    <button id="theme-toggle" class="ghost" onclick="toggleTheme()">🌙</button>
+
+    <div class="accessibility-actions">
+
+      <button
+        class="ghost"
+        onclick="toggleTheme()"
+        id="theme-toggle"
+      >
+        🌙
+      </button>
+
+      <button
+        class="ghost"
+        onclick="toggleContrast()"
+      >
+        🌓
+      </button>
+
+      <button
+        class="ghost"
+        onclick="increaseFontSize()"
+      >
+        A+
+      </button>
+
+      <button
+        class="ghost"
+        onclick="decreaseFontSize()"
+      >
+        A-
+      </button>
+
+      <button
+        class="ghost"
+        onclick="readPageContent()"
+      >
+        🔊 Ler
+      </button>
+
+      <button
+        class="ghost"
+        onclick="stopReading()"
+      >
+        ⏹️
+      </button>
+
+    </div>
+
   </header>
 
- <main id="app">
-
-  <div class="card center">
-    <h1>Oportunidades próximas</h1>
-    <p class="small">Encontre vagas perto de você usando sua localização.</p>
-
-    <button class="primary" onclick="getLocation()">
-      📍 Encontrar oportunidades próximas
-    </button>
-  </div>
-
-</main>
+  <main id="app" tabindex="-1"></main>
 
   <footer>
-    Projeto Conecta Uni — Protótipo acadêmico • Alinhado ao ODS 8
+    Projeto acadêmico alinhado ao ODS 8
   </footer>
 
-  <div id="chat-bubble" onclick="toggleAssistant()" aria-label="Abrir assistente de IA">
+  <button
+    id="chat-bubble"
+    onclick="navigate('assistant')"
+    aria-label="Abrir assistente virtual"
+  >
     🤖
-  </div>
-
-  <audio id="ping-sound" src="https://cdn.pixabay.com/audio/2022/03/15/audio_5fef2eac61.mp3"></audio>
+  </button>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
   <script src="script.js"></script>
 
-  <script>
-    const menuToggle = document.getElementById('menu-toggle');
-    const menu = document.getElementById('menu');
-    menuToggle.addEventListener('click', () => {
-      menu.classList.toggle('show');
-    });
-  </script>
-
 </body>
+
 </html>
